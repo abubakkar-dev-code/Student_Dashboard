@@ -12,15 +12,10 @@ const allowedOrigins = env.frontend_url
 app.use(express.json());
 app.use(
   cors({
-    origin(origin, callback) {
-     
-      if (!origin) return callback(null, true);
-      const normalizedOrigin = origin.replace(/\/+$/, "");
-      if (allowedOrigins.includes(normalizedOrigin)) {
-        return callback(null, true);
-      }
-      return callback(null, false);
-    },
+    origin: [
+      env.frontend_url,
+      "https://student-dashboard-brown-beta.vercel.app",
+    ],
     credentials: true,
   }),
 );
