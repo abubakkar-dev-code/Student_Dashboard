@@ -11,7 +11,7 @@ for (const variable of requiredVariables) {
 
 const env = {
   port: process.env.PORT,
-  mongo_db_url: process.env.mongo_db_url,
+  mongo_db_url: process.env.MONGO_DB_URL,
   frontend_url: process.env.FRONTEND_URL,
 };
 export default env;
